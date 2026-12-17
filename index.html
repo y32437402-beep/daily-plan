@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامه روزانه</title>
+<meta name="claude:search" content="صفحه ساخت برنامه روزانه به صورت متن و کارت تمیز برای ارسال به استاد. فیلدهای ثابت و متغیر، تیک‌های روزانه، و دکمه کپی متن. به فارسی و راست‌چین.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>برنامه روزانه</h1>
+  <p class="sub">متن‌های خط‌چین قابل ویرایشن؛ هر چی لازم نیست رو خاموش کن.</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <div class="label">ابتدای پیام</div>
+    <div class="line"><span class="fixed" data-fixed="g1" contenteditable="true">سلام سنسی جان وقتتون بخیر</span></div>
+    <div class="line"><span class="fixed" data-fixed="g2" contenteditable="true">برنامه امروز من،</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label">صبح</div>
+    <div class="line">
+      <span class="fixed" data-fixed="a1" contenteditable="true">امروز صبح ساعت</span>
+      <input class="fld num" type="time" id="wake" aria-label="ساعت بیدار شدن">
+      <span class="fixed" data-fixed="a2" contenteditable="true">بیدار شدم،</span>
+    </div>
+    <div class="line">
+      <button class="tog on" data-tog="breakfast" data-on="صبحانه خوردم،" data-off="صبحانه نخوردم،">صبحانه خوردم،</button>
+    </div>
+    <div class="line">
+      <button class="tog on" data-tog="shower" data-on="دوش گرفتم،" data-off="دوش نگرفتم،">دوش گرفتم،</button>
+    </div>
+    <div class="line">
+      <button class="chip" data-group="phys" data-opt="مدیتیشن کردم">مدیتیشن کردم</button>
+      <button class="chip" data-group="phys" data-opt="حرکات کششی رفتم">حرکات کششی رفتم</button>
+      <button class="chip" data-group="phys" data-opt="یوگا کردم">یوگا کردم</button>
+      <button class="chip" data-group="phys" data-opt="درس خوندن">درس خوندن</button>
+      <button class="chip" data-group="phys" data-excl="1" data-opt="هیچ کار فیزیکی انجام ندادم">هیچ کار فیزیکی انجام ندادم</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">کار و برنامه‌نویسی</div>
+    <div class="line">
+      <input class="inc" type="checkbox" data-inc="code" checked aria-label="نمایش در پیام">
+      <span class="fixed" data-fixed="code" contenteditable="true">با سیستم برنامه‌نویسی کردم،</span>
+    </div>
+    <div class="line">
+      <input class="inc" type="checkbox" data-inc="design" checked aria-label="نمایش در پیام">
+      <span class="fixed" data-fixed="design" contenteditable="true">طراحی سایت انجام دادم،</span>
+    </div>
+    <div class="line">
+      <input class="inc" type="checkbox" data-inc="laptop" checked aria-label="نمایش در پیام">
+      <span class="fixed" data-fixed="l1" contenteditable="true">حدود</span>
+      <input class="fld num" type="text" id="hours" placeholder="۲" inputmode="decimal">
+      <span class="fixed" data-fixed="l2" contenteditable="true">ساعت داخل لپ‌تاپ بودم،</span>
+    </div>
+    <div class="line">
+      <input class="inc" type="checkbox" data-inc="guitar" checked aria-label="نمایش در پیام">
+      <span class="fixed" data-fixed="gt1" contenteditable="true">تمرین گیتار</span>
+      <input class="fld num" type="text" id="guitar" placeholder="۱ الا ۲">
+      <span class="fixed" data-fixed="gt2" contenteditable="true">ساعت انجام دادم،</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">ظهر و بعدازظهر</div>
+    <div class="line">
+      <span class="fixed" data-fixed="lunch1" contenteditable="true">ناهار</span>
+      <input class="fld wide" type="text" id="lunch" placeholder="مثلاً: برنج مرغ">
+      <span class="fixed" data-fixed="lunch2" contenteditable="true">خوردم،</span>
+    </div>
+    <div class="line">
+      <input class="inc" type="checkbox" data-inc="nap" aria-label="نمایش در پیام">
+      <span class="fixed" data-fixed="nap" contenteditable="true">بعد از ظهر چرت زدم،</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">تغذیه و ورزش</div>
+    <div class="line">
+      <span class="fixed" data-fixed="pre" contenteditable="true">تغذیه قبل تمرین باشگاه:</span>
+      <input class="fld wide" type="text" id="pre_v">
+    </div>
+    <div class="line">
+      <span class="fixed" data-fixed="mid" contenteditable="true">تغذیه میون تمرین:</span>
+      <input class="fld wide" type="text" id="mid_v">
+    </div>
+    <div class="line">
+      <span class="fixed" data-fixed="post" contenteditable="true">تغذیه بعد تمرین:</span>
+      <input class="fld wide" type="text" id="post_v">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">شب</div>
+    <div class="line">
+      <span class="fixed" data-fixed="din1" contenteditable="true">شام</span>
+      <input class="fld wide" type="text" id="dinner" placeholder="چی خوردی؟">
+      <span class="fixed" data-fixed="din2" contenteditable="true">خوردم،</span>
+    </div>
+    <div class="line">
+      <span class="fixed" data-fixed="sl1" contenteditable="true">شب ساعت</span>
+      <input class="fld num" type="time" id="sleep" aria-label="ساعت خواب">
+      <span class="fixed" data-fixed="sl2" contenteditable="true">رفتم سراغ خواب.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">تیک‌های امروز</div>
+    <div class="chk-row"><button class="chk on" data-chk="med" aria-label="تیک"></button><span class="fixed" data-fixed="c-med" contenteditable="true">مدیتیشن</span></div>
+    <div class="chk-row"><button class="chk on" data-chk="cold" aria-label="تیک"></button><span class="fixed" data-fixed="c-cold" contenteditable="true">دوش آب سرد</span></div>
+    <div class="chk-row"><button class="chk on" data-chk="goals" aria-label="تیک"></button><span class="fixed" data-fixed="c-goals" contenteditable="true">دفتر اهداف</span></div>
+    <div class="chk-row"><button class="chk on" data-chk="train" aria-label="تیک"></button><span class="fixed" data-fixed="c-train" contenteditable="true">تمرین</span></div>
+    <div class="chk-row"><button class="chk on" data-chk="food" aria-label="تیک"></button><span class="fixed" data-fixed="c-food" contenteditable="true">تغذیه</span></div>
+    <div class="chk-row"><button class="chk on" data-chk="prot" aria-label="تیک"></button><span class="fixed" data-fixed="c-prot" contenteditable="true">پروتئین</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label">پایان پیام</div>
+    <div class="line"><span class="fixed" data-fixed="close" contenteditable="true">ب امید بهترین</span></div>
+  </div>
+
+  <div class="preview-label pl">پیش‌نمایش</div>
+  <div class="frame">
+    <section class="paper" id="paper" aria-live="polite">
+      <div class="p-body" id="out"></div>
+    </section>
+  </div>
+
+</main>
+
+<div class="bar">
+  <button class="primary" id="copy">کپی متن</button>
+  <button class="ghost" id="png">ذخیره PNG</button>
+  <button class="ghost" id="snapbtn">حالت عکس</button>
+  <button class="ghost" id="reset">ریست روز</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
