@@ -119,23 +119,43 @@ q('#copy').addEventListener('click', copyText);
 
 // export the framed card as a PNG (renders it in snapshot look, then restores the view)
 async function exportPng(){
-  const dl = await (window.claude && window.claude.use ? window.claude.use('downloads') : null);
-  if (!dl) { toast('ذخیره‌ی فایل توی این نما در دسترس نیست'); return; }
-  if (typeof html2canvas !== 'function') { toast('ساخت عکس هنوز آماده نیست، یه لحظه دیگه امتحان کن'); return; }
+  if (typeof html2canvas !== 'function') {
+    toast('ابزار ساخت عکس بارگذاری نشد؛ اتصال اینترنت را بررسی کن');
+    return;
+  }
   const wasSnap = document.body.classList.contains('snap');
   document.body.classList.add('snap');
+  const button = q('#png');
+  button.disabled = true;
   try {
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await document.fonts.ready;
-    const canvas = await html2canvas(q('.frame'), { scale: 2, backgroundColor: null, useCORS: true });
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await html2canvas(q('.frame'), {
+      scale: Math.min(2, window.devicePixelRatio || 1),
+      backgroundColor: null,
+      useCORS: true,
+      logging: false
+    });
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(file => file ? resolve(file) : reject(new Error('PNG encoding failed')), 'image/png');
+    });
     const name = 'daily-plan-' + new Date().toISOString().slice(0, 10) + '.png';
-    await dl.save({ filename: name, data: blob });
-    toast('عکس ذخیره شد ✅');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('عکس آماده شد؛ دانلود را بررسی کن ✅');
   } catch (e) {
-    toast(e && e.code === 'declined' ? 'ذخیره لغو شد' : 'ساخت عکس انجام نشد');
+    console.error('PNG export failed:', e);
+    toast('ساخت عکس انجام نشد؛ دوباره امتحان کن');
   } finally {
     if (!wasSnap) document.body.classList.remove('snap');
+    button.disabled = false;
   }
 }
 q('#png').addEventListener('click', exportPng);
