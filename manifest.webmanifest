@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "برنامه روزانه",
+  "short_name": "برنامه روزانه",
+  "description": "ساخت و مدیریت برنامه روزانه به زبان فارسی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF2FA",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
